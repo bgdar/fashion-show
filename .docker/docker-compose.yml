@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: mysql_container
+    restart: always
+    # environment:
+    #   MYSQL_ROOT_PASSWORD: feshion123
+    #   MYSQL_DATABASE: feshionshow
+    #   MYSQL_USER: dar
+    #   MYSQL_PASSWORD: dar123
+    env_file:
+      - ../.env
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/mysql:/var/lib/mysql
+    # networks:
+    #   - flasknet
+
+# app di 1 jaringan yang sama dengan mysql container
+  # app:
+  #   build: 
+  #     context: .         # konteks build adalah root project
+  #     dockerfile: .docker/Dockerfile  # lokasi Dockerfile
+  #   container_name: mysql_feshionshow
+  #   restart: always
+  #   depends_on:
+  #     - db
+  #   environment:
+  #     FLASK_ENV: development
+  #     DATABASE_URL: mysql+pymysql://dar:dar123@db:3306/feshionshow
+  #   ports:
+  #     - "5000:5000"
+  #   volumes:
+  #     - .docker/app
+    # networks:
+    #   - flasknet
+
+# agar app + db , jalan di 1 network yang sama (nantik)
+# networks:
+#   flasknet:
+#     driver: bridge
+

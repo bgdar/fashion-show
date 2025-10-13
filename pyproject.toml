@@ -1,7 +1,7 @@
 [project]
-name = "astfetch"
+name = "feshionShow"
 version = "0.1.0"
-description = "Add your description here"
+description = "aplikasi pengelolan keuangan dan iventory di UMKM yang bergerak di bidang feshion"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
