@@ -1,12 +1,23 @@
-from flask import Flask, Blueprint, request
+from flask import Flask, Blueprint, request, jsonify
 
 
-penjualan_bp: Flask = Blueprint("user", __name__, url_prefix="/user")
+user_bp: Flask = Blueprint("user", __name__, url_prefix="/user")
 
-# @penjualan_bp.route("/",methods=["GET"])
-# def index() :
-#     return
-# @penjualan_bp.route("/signIn",methods=[GET])
-# def signIn() :
-#     if request.method == "POST":
-#
+
+@user_bp.route("/", methods=["GET"])
+def index():
+    """api index /user"""
+    return jsonify({"hey": "welcome user"})
+
+
+@user_bp.route("/signIn", methods=["POST"])
+def signIn():
+    if request.method == "POST":
+        data = request.form.to_dict()
+        print("semua data yang di dapat : ", data)
+
+@user_bp.route("/signUp",methods=["POST"])
+def signUp():
+    if request.method == "POST":
+        data = request.form.to_dict()
+        print("dta signUp :",data)

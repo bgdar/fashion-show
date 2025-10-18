@@ -1,27 +1,34 @@
 from flask import Flask
 from dotenv import load_dotenv
 import os
+
 from config import Config, DB
 
 # page Api
-from controller.dashboard import dashboard_bp
-from controller.product import product_bp
+from controller.dashboardController import dashboard_bp
+from controller.productController import product_bp
+from controller.penjualanController import penjualan_bp
 
-# ai page
+from controller.userController import user_bp
+from controller.asistenController import asisten_bp
+
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 
 def main() -> Flask:
     """main App"""
-    app = Flask(__name__)
-    # app.config.from_object(Config)
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+    app = Flask(__name__, static_folder="static")
 
-    DB.init_app(app=app)
+    Config(app=app)
 
     # daftar blueprint untuk setipa controller
     app.register_blueprint(dashboard_bp)
-    app.register_blueprint(product_bp)
+
+    app.register_blueprint(blueprint=user_bp)
+    app.register_blueprint(blueprint=asisten_bp)
+
+    app.register_blueprint(blueprint=product_bp)
+    app.register_blueprint(blueprint=penjualan_bp)
 
     with app.app_context():
         DB.create_all()  # buat semua table jika belum ada

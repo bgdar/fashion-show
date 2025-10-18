@@ -9,9 +9,24 @@ class Product(db.Model):
     __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(db.Integer, primary_key=True)
-    name: Mapped[int] = mapped_column(db.String(120), nullable=False)
-    description: Mapped[str] = mapped_column(db.Text)
-    created_at = mapped_column(db.DateTime, server_default=db.func.now())
+    name: Mapped[str] = mapped_column(db.String(120), nullable=False)
+    description: Mapped[str] = mapped_column(db.Text, nullable=True)
+    kategori: Mapped[str] = mapped_column(
+        db.String(30), nullable=True
+    )  # jenis produk fashion (baju, celana, dll)
+    harga: Mapped[int] = mapped_column(db.Integer, nullable=False)  # harga produk
+    stok: Mapped[int] = mapped_column(db.Integer, nullable=False)  # stok awal
+    ambang_stok: Mapped[int] = mapped_column(
+        db.Integer, nullable=True
+    )  # batas minimum stok
+
+    sku: Mapped[str] = mapped_column(db.String(30), nullable=True)
+    img: Mapped[str] = mapped_column(
+        db.String(255), nullable=True
+    )  # path / URL gambar produk
+    created_at: Mapped[str] = mapped_column(
+        db.DateTime, server_default=db.func.now()
+    )  # otomatis ke isi untuk waktu saat di create
 
     # Relasi ke tabel lain
     trends = db.relationship(
@@ -52,7 +67,13 @@ class ProductModel:
     @staticmethod
     def create_product(
         name: str,
+        harga: int,
+        stok: str,
         description: str = None,
+        kategori: str = None,
+        ambang_stok: str = None,
+        sku: str = None,
+        img: str = None,
         trends: List[Dict[str, int | str]] = None,
         competitors: List[Dict[str, int | str]] = None,
     ):
@@ -63,8 +84,16 @@ class ProductModel:
         trends : list daftar perkemabngan product di
         competitors : list daftar competitors dari product ini
         """
-        product = Product(name=name, description=description)
-
+        product = Product(
+            name=name,
+            harga=harga,
+            description=description,
+            kategori=kategori,
+            stok=stok,
+            ambang_stok=ambang_stok,
+            sku=sku,
+            img=img,
+        )
         # Tambahkan tren || competitors (jika ada) , setiap data dalam bentuk list
         if trends:
             product.trends = [
@@ -98,6 +127,15 @@ class ProductModel:
         db.session.delete(product)
         db.session.commit()
         return True
+
+    @staticmethod
+    def editt_product_by_name(name: str):
+        """edit product berdasarkan nama yang di dapat"""
+        product = Product.query.filter_by(name=name).first()
+        print("test edit product")
+        product.name = name
+        db.session.add(product)
+        db.session.commit()
 
     @staticmethod
     def add_trend(product_id, name, value):

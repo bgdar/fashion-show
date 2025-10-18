@@ -2,12 +2,28 @@
 
 ### tech stack `Back`
 
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=python,flask,sqlite,mysql,typescript,react,reactrouter,linux,git,vim&perline=5" />
+  </a>
+  <br />
+  <!-- Tambahan ikon khusus (belum tersedia di skillicons.dev) -->
+  <img src="https://img.shields.io/badge/ORM-SQLAlchemy-red?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/TymiDB-custom-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Ollama-AI-black?style=for-the-badge" />
+</p>
+
 - `flask` : untuk APi di sisi backEnd
 - `flask_sqlalchemy` = di bangun di atas Sqlalchemy untuk **ORM** , mempermudah koneksi ke database -> mysql
+- `flask-cors` : untuk CORS agar **Front** tidak ke block saat berbagi request
 - `pymysql` : driver untuk koneksi ke mysql
 - `cryptography` : karena pymysql butuh cryptography untuk coneksi ke db mysql ( yang di autentikasi di dalam container)
 - `mysql` : database (from **docker** )
   untuk di pindahkan nantiknya , cukup bakup ke file bakup.sql
+- `ollama` : mengelola Ai
+- `sentence-transformers` : untuk mengelola text menjadi vector
+- `mysql-connector-python` : konesi yang akan di gunakan ke tydb
+- `pandas` : untuk mengelola data untuk bot ai belajar (csv)
 
 **Other**
 
@@ -17,12 +33,14 @@
 ### AI (route APi yang berbeda untuk menangani enpoint)
 
 ### Route | API
--   `/`                   : dashboard 
-    2. `/tutor`          : halaman utama saat user pertama kali login , dan butuh tutorial
--   `/product`           : product 
-    1. `/product/edit`   : halaman edit product
+
+- `/` : dashboard 2. `/tutor` : halaman utama saat user pertama kali login , dan butuh tutorial
+- `/produk` : product
+  1. `/produk/edit` : halaman edit product
 
 ### Docker
+
+setup setup docker yang di gunakan di project ini
 
 ```bash
 # menjalanakan conatiner untuk database mysql
@@ -41,5 +59,4 @@ docker exec -i mysql_container \
 
 ### Ai
 
-my token -> google studio ai (gemini) :
-Ai ke : AIzaSyBftBfRRptb7F1XvyY73dLSTO3D_d_ywjA
+- `tydb` : untuk training ai dan simpna data secara cloud
