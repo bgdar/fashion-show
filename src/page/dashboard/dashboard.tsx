@@ -14,8 +14,11 @@ import {
 } from "recharts";
 import { ChartBarIcon , ClockIcon } from '@heroicons/react/24/outline';
 
+import { api } from '../../api/api';
+import { useEffect, useState } from 'react';
 
 
+// dummy jika tidak tidak di jalanakn backEnd
 const dummysalesData = [
   { day: "Sen", sales: 250000 },
   { day: "Sel", sales: 200000 },
@@ -25,19 +28,6 @@ const dummysalesData = [
   { day: "Sab", sales: 380000 },
   { day: "Min", sales: 320000 },
 ];
-
-type Product = {
-  name: string;
-  stock: number;
-  incoming: number;
-  status: "Warning" | "Alert";
-};
-const dummyDataProduct: Product[] = [
-  { name: "Brownies Cokelat", stock: 3, incoming: 5, status: "Warning" },
-  { name: "Telur", stock: 0, incoming: 12, status: "Alert" },
-  { name: "Tepung", stock: 12, incoming: 2, status: "Warning" },
-];
-
 const dummyDataTopProduct = [
    { name: "Kaos polos oversized", sales: 24 },
   { name: "Kemeja flanel pria", sales: 18 },
@@ -47,43 +37,42 @@ const dummyDataTopProduct = [
 ]
 
 
-const dummyDataActivities : { id: number; color: string; text: string; time: string; }[] = [
-  {
-    id: 1,
-    color: "bg-red-500",
-    text: "Produk dihapus Jaket Bomber",
-    time: "2 menit yang lalu",
-  },
-  {
-    id: 2,
-    color: "bg-yellow-500",
-    text: "Stok dikurangi Kemeja Formal -10",
-    time: "5 menit yang lalu",
-  },
-  {
-    id: 3,
-    color: "bg-green-500",
-    text: "Stok ditambahkan Kemeja Formal +10",
-    time: "6 menit yang lalu",
-  },
-  {
-    id: 4,
-    color: "bg-green-500",
-    text: "Produk baru ditambahkan: Jaket Denim",
-    time: "1 jam yang lalu",
-  },
-  {
-    id: 5,
-    color: "bg-green-500",
-    text: "Stok diperbarui Hijab Voal +20",
-    time: "5 jam yang lalu",
-  },
-]
 /**
  * Dashboard component
  * @returns JSX.Element
  */
 const Dashboard = () => {
+
+//    type DataProps = {
+//   sales: { day: string; sales: number }[];
+//   products: { name: string; stock: number; incoming: number; status: "Warning" | "Alert" }[];
+//   topProducts: { name: string; sales: number }[];
+//   activities: { id: number; color: string; text: string; time: string }[];
+// };
+
+  const [dataProduct,setDataProduct] = useState<{ name: string;stock: number;incoming: number;status: "warning" | "alert" }[]>([]);
+  const [dataSales,setDataSeles] = useState([]);
+  const [dataActivities,setDataActivities] = useState < { id: number; status : string; text: string; time: string; }[]>([]);
+  const [dataTopProduct,setDataTopProduct] = useState([]);
+
+useEffect(()=>{
+  api.get("/")
+  .then((res )=>{
+      // setData(res.data)
+      console.info("status  : " , res.data)
+        const data = res.data
+          setDataProduct(data["data_produk"])
+          setDataSeles(data["data_seles"])
+          setDataTopProduct(data["data_top_produk"])
+          setDataActivities(data["data_activities"])
+    })
+  .catch((e)=>{
+      console.error("terjadi error : ",e)
+    })
+
+},[])
+
+
   return (
     <main className='flex  gap-2'>
       <Navbar />
@@ -124,7 +113,7 @@ const Dashboard = () => {
         <h3 className="font-semibold mb-4">Penjualan 7 Hari Terakhir</h3>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={dummysalesData}>
+            <LineChart data={dataSales.length != 0 ? dataSales : dummysalesData}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="day" />
               <YAxis />
@@ -153,7 +142,7 @@ const Dashboard = () => {
       <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={dummyDataTopProduct}
+            data={  dataTopProduct.length != 0 ?  dataTopProduct  : dummyDataTopProduct}
             layout="vertical"
             margin={{ top: 10, right: 30, left: 100, bottom: 10 }}
           >
@@ -171,7 +160,7 @@ const Dashboard = () => {
       <div className="p-4 bg-white rounded-xl shadow">
         <h3 className="font-semibold mb-4">Produk Hampir Habis</h3>
         <div className="space-y-3">
-          {dummyDataProduct.map((p, i) => (
+          { dataProduct.map((p, i) => (
             <div
               key={i}
               className="flex items-center justify-between p-3 border rounded-lg"
@@ -185,9 +174,9 @@ const Dashboard = () => {
               <div className="flex items-center gap-2">
                 <span
                   className={`px-2 py-1 text-xs rounded ${
-                    p.status === "Alert"
-                      ? "bg-red-100 text-red-600"
-                      : "bg-yellow-100 text-yellow-600"
+                    p.status === "alert"
+                      ? "bg-danger text-danger"
+                      : "bg-warning text-warning"
                   }`}
                 >
                   {p.status}
@@ -206,13 +195,13 @@ const Dashboard = () => {
 <div className="bg-card p-4 rounded-xl shadow-sm">
       <h2 className="text-lg font-semibold mb-3">Aktivitas Terbaru</h2>
       <ul className="space-y-3">
-        {dummyDataActivities.map((item) => (
+        {dataActivities.map((item) => (
           <li key={item.id} className="flex items-start gap-3">
             {/* Status dot */}
-            <span className={`w-3 h-3 rounded-full mt-1 ${item.color}`} />
+            <span className={`w-3 h-3 rounded-full mt-1 ${item.status}`} />
             {/* Teks Aktivitas */}
             <div>
-              <p className="text-sm text-gray-800">{item.text}</p>
+              <p className="text-sm text-white ">{item.text}</p>
               <div className="flex items-center text-xs text-gray-500 gap-1">
                 <ClockIcon className="w-3 h-3" />
                 {item.time}
@@ -229,6 +218,7 @@ const Dashboard = () => {
       <Asisten />
     </section>
     </div>
+
     </main>
   );
 };

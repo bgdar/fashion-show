@@ -4,6 +4,8 @@ import React, { useState, type JSX } from "react";
 const Asisten = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
+  // const [resultAi ,setResuAi] = useState();
+
   return (
     // letak chat boot di kanan
 <div
@@ -31,6 +33,7 @@ const Asisten = () => {
           onClick={() => setIsOpen(false)}
           className="text-secondary hover:text-gray-700"
         >
+                
           ✕
         </button>
       </div>

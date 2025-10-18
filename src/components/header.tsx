@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { CalendarDateRangeIcon } from "@heroicons/react/24/outline";
 
-import { Navbar } from "./navbar";
 
 interface HeaderProps {
   judul: string;

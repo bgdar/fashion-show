@@ -1,10 +1,12 @@
 import { Navbar } from "../../components/navbar";
 
+import { Link } from "react-router";
+
 import {
   TagIcon,
-  ChartBarIcon,
-  CubeIcon,
-  ShoppingCartIcon,
+  // ChartBarIcon,
+  // CubeIcon,
+  // ShoppingCartIcon,
 } from "@heroicons/react/24/outline";
 import {
   LineChart,
@@ -18,7 +20,10 @@ import {
 } from "recharts";
 import Header from "../../components/header";
 
-const dataDummytrenPermintaan = [
+import { api } from "../../api/api";
+import { useEffect, useState } from "react";
+
+const dataDummytrenPermintaan : {name  : string , value : number}[]  = [
   { name: "6 Mei", value: 20 },
   { name: "13 Mei", value: 30 },
   { name: "20 Mei", value: 40 },
@@ -26,7 +31,7 @@ const dataDummytrenPermintaan = [
   { name: "3 Jun", value: 60 },
 ];
 
-const dataDummyhargaKompetitor = [
+const dataDummyhargaKompetitor : {name  : string , value : number}[] = [
   { name: "Shopee", value: 75 },
   { name: "Tokopedia", value: 90 },
   { name: "Lazada", value: 65 },
@@ -34,21 +39,49 @@ const dataDummyhargaKompetitor = [
 ];
 
 
-interface typeDataDummy {
-    product : string ,
-    barkot : string ,
-    harga : number ,
-    stok : number , 
-    ambang : number ,
-    status : string ,
-    katagoty : boolean ,
+// interface typeDataDummy {
+//     product : string ,
+//     barkot : string ,
+//     harga : number ,
+//     stok : number , 
+//     ambang : number ,
+//     status : string ,
+//     katagoty : boolean ,
     
-}
+// }
 /**
  * halaman product untuk menampilkan detail product
  * @returns element page product
  */
 const Produk =  ()=>{ 
+
+  const [hargaKompetitor , setHargakompetitor] = useState<{name : string , value : number}[]>([]);
+  const [trenPermintaan , setTrenPermintaan] = useState<{name : string , value : number}[]>([]);
+  const [ produk , setProduk] = useState<{name : string , create_at : string ,description : string}[]>([])
+
+  const [stepStart , setStapeStart] = useState<number>(0)
+  const [stepEnd , setStapeEnd] = useState<number>(5)
+
+
+  const handleNextProduct = ()=>{
+    setStapeStart(prev => prev + 5)
+    setStapeEnd(prev => prev + 5)
+  } 
+  const handlePrevProduct = ()=>{
+    setStapeStart(prev => prev - 5)
+    setStapeEnd(prev => prev - 5)
+  }
+
+  useEffect(()=>{
+
+    api.get("/produk").then((res)=>{
+      const data = res.data;
+        setHargakompetitor(data["harga_kompetitor"]);
+      setTrenPermintaan(data["tren_permintaan"]);
+      setProduk(data["produk"])
+    })
+  },[])
+
 
     return (
         <div className="flex  bg-white h-screen w-screen">
@@ -67,6 +100,10 @@ const Produk =  ()=>{
           </button>
           <button className="px-4 py-2 bg-white border rounded-lg">Bagikan</button>
           <button className="px-4 py-2 bg-white border rounded-lg">Export</button>
+
+            <Link to={"/produk/add"} className="px-4 py-2 bg-white border rounded-lg">
+            add
+            </Link>
         </div>
       </div>
 
@@ -96,7 +133,7 @@ const Produk =  ()=>{
         <div className="p-4 bg-white rounded-xl shadow">
           <h3 className="mb-4 font-semibold">Tren Permintaan Lokal</h3>
           <ResponsiveContainer width="100%" height={200}>
-            <LineChart data={dataDummytrenPermintaan}>
+            <LineChart data={trenPermintaan.length != 0 ? trenPermintaan : dataDummytrenPermintaan}>
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
@@ -108,8 +145,8 @@ const Produk =  ()=>{
         {/* Bar Chart */}
         <div className="p-4 bg-white rounded-xl shadow">
           <h3 className="mb-4 font-semibold">Prediksi Harga Kompetitor</h3>
-          <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={dataDummyhargaKompetitor}>
+          <ResponsiveContainer  height={200}>
+            <BarChart data={hargaKompetitor.length != 0 ? hargaKompetitor : dataDummyhargaKompetitor}>
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
@@ -118,6 +155,33 @@ const Produk =  ()=>{
           </ResponsiveContainer>
         </div>
       </div>
+
+        <div>
+          <div>Product</div>
+ {
+            // tampil 5 5 bijik
+            produk.slice(stepStart,stepEnd).map((prd)=>{
+              return (
+                <div className="flex justify-center items-center p-2">
+                  <p className="text-sm ">{prd.name}</p>
+                  <p>{prd.create_at}</p>
+
+                  <div className="flex justify-center items-center gap-3 p-2 ">
+                    <Link className="bg-secondary" to={"produk/edit"}>Edit</Link>
+
+                  </div>
+
+                </div>
+              )
+
+            })
+          }
+          <div className="flex justify-between gap-5">
+            <button className="p-2 bg-primary text-white rounded-sm shadow-current" onClick={handleNextProduct} >next</button>
+            <button className="p-2 bg-secondary text-white rounded-sm shadow-current" onClick={handlePrevProduct} >prev</button>
+          </div>
+          
+        </div>
 
       {/* Inventori + Warna */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -161,8 +225,8 @@ const Produk =  ()=>{
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-4 bg-white rounded-xl shadow">
           <h3 className="mb-4 font-semibold">Risiko & Anomali</h3>
-          <p className="text-yellow-600">⚠️ Potensi harga tidak stabil</p>
-          <p className="text-red-500">❌ Kenaikan tren refund terdeteksi</p>
+          <p className="text-warning"> Potensi harga tidak stabil</p>
+          <p className="text-danger"> Kenaikan tren refund terdeteksi</p>
         </div>
 
         <div className="p-4 bg-white rounded-xl shadow">
@@ -170,16 +234,16 @@ const Produk =  ()=>{
             <TagIcon className="h-5 w-5 text-gray-600" /> Kata Kunci & Hashtag
           </h3>
           <div className="flex flex-wrap gap-2 mt-2">
-            <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">
+            <span className="px-3 py-1  bg-primary rounded-full text-sm">
               #kaos
             </span>
-            <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">
+            <span className="px-3 py-1  bg-primary rounded-full text-sm">
               #oversize
             </span>
-            <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">
+            <span className="px-3 py-1 bg-primary rounded-full text-sm">
               #fashion
             </span>
-            <span className="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-sm">
+            <span className="px-3 py-1  bg-primary rounded-full text-sm">
               #ootd
             </span>
           </div>

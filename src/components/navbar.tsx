@@ -11,13 +11,19 @@ export const Navbar = ()=>{
         <>
       {/* Sidebar (Desktop) */}
      <nav className="hidden md:flex flex-col h-screen w-56 border-r p-4">
+
+      <div className="flex justify-between p-4"><img src="/logo.png" alt="fectionshow" className="w-[35px] h-[35px] " />
+      <h3 className=" text-lgP font-bold">fection show</h3>
+      </div>
+      
+      
       <ul className="space-y-4 text-gray-600 font-medium">
         <li>
           <NavLink
             to="/"
             className={({ isActive }) =>
-              `flex items-center gap-2 cursor-pointer transition ${
-                isActive ? "text-primary  bg-success font-semibold" : "hover:text-primary"
+              `flex items-center gap-2 cursor-pointer transition rounded-md  ${
+                isActive ? "text-primary  bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -29,8 +35,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/produk"
             className={({ isActive }) =>
-              `flex items-center gap-2 cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex items-center gap-2 cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -42,8 +48,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/penjualan"
             className={({ isActive }) =>
-              `flex items-center gap-2 cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex items-center gap-2 cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -55,8 +61,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/laporan"
             className={({ isActive }) =>
-              `flex items-center gap-2 cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex items-center gap-2 cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -73,8 +79,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/"
             className={({ isActive }) =>
-              `flex flex-col items-center cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex flex-col items-center cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -87,8 +93,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/produk"
             className={({ isActive }) =>
-              `flex flex-col items-center cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex flex-col items-center cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -101,8 +107,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/penjualan"
             className={({ isActive }) =>
-              `flex flex-col items-center cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex flex-col items-center cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -115,8 +121,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/laporan"
             className={({ isActive }) =>
-              `flex flex-col items-center cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex flex-col items-center cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >
@@ -130,8 +136,8 @@ export const Navbar = ()=>{
           <NavLink
             to="/pengaturan"
             className={({ isActive }) =>
-              `flex flex-col items-center cursor-pointer transition ${
-                isActive ? "text-primary bg-success font-semibold" : "hover:text-primary"
+              `flex flex-col items-center cursor-pointer transition rounded-md ${
+                isActive ? "text-primary bg-[#e6f2f2] p-2 font-semibold" : "hover:text-primary"
               }`
             }
           >

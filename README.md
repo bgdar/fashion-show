@@ -1,6 +1,18 @@
 <h1 align="center"> Aplikasi Management keuangan dan Iventori </h1>
 <h5 align="center"> Untuk UMKM Feshion </h5>
 
+<p align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=python,flask,sqlite,mysql,typescript,react,reactrouter,linux,git,vim&perline=5" />
+  </a>
+  <br />
+  <!-- Tambahan ikon khusus (belum tersedia di skillicons.dev) -->
+  <img src="https://img.shields.io/badge/ORM-SQLAlchemy-red?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/TymiDB-custom-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Ollama-AI-black?style=for-the-badge" />
+</p>
+
+
 ### library
 
 - `React-route` = untuk handle navigasi antar page
@@ -31,3 +43,7 @@
   file model :
 - https://huggingface.co/inference/get-started (web untuk membuat model dan mengakses mode)
 - gunakan ngrok untuk sementara di `BackEnd` nya , sebelum fixed ke project
+
+
+
+

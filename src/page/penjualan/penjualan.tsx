@@ -97,7 +97,7 @@ return (
           </div>
         </div>
         <div className="p-4 bg-white rounded-xl shadow flex items-center gap-3">
-          <ArrowPathIcon className="h-8 w-8 text-red-500" />
+          <ArrowPathIcon className="h-8 w-8 text-danger" />
           <div>
             <p className="text-secondary">Refund</p>
             <h2 className="text-lg font-bold">Rp 80.000</h2>
@@ -143,8 +143,33 @@ return (
         </div>
       </div>
 
-      {/* Bar Chart */}
-      <div className="p-4 bg-white rounded-xl shadow mb-6">
+      <div className="flex md:flex-row flex-col gap-6 mb-6 ">
+{/* top product start*/}
+<div className="bg-white rounded-xl shadow  w-full">
+  <h3 className="mb-4 font-semibold">Top 5 product</h3>
+          <div className="mb-2">
+            <p>Hitam (38%)</p>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-teal-600 h-2 rounded-full w-[38%]" />
+            </div>
+          </div>
+          <div className="mb-2">
+            <p>Putih (29%)</p>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-teal-400 h-2 rounded-full w-[29%]" />
+            </div>
+          </div>
+          <div className="mb-2">
+            <p>Navy (19%)</p>
+            <div className="w-full bg-gray-200 rounded-full h-2">
+              <div className="bg-blue-500 h-2 rounded-full w-[19%]" />
+            </div>
+          </div>
+        </div>
+{/* top product and */}
+
+      {/* Bar Chart penjualan start */}
+      <div className="p-4 bg-white rounded-xl shadow w-full">
         <h3 className="mb-4 font-semibold">Penjualan per Jam</h3>
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={penjualanPerJam}>
@@ -154,6 +179,8 @@ return (
             <Bar dataKey="value" fill="#057E7E" />
           </BarChart>
         </ResponsiveContainer>
+      </div>
+ {/* Bar Chart penjualan end */}
       </div>
 
       {/* Table */}

@@ -1,5 +1,4 @@
-import { Route , Routes, Outlet} from "react-router";
-import Produk from "./produk";
+import { Outlet } from "react-router";
 
 const ProdukLayout = () =>{
 
@@ -7,14 +6,8 @@ const ProdukLayout = () =>{
     return (
         <>
 
-        <Routes >
-            <Route index element={<Produk/> } />
-
-        </Routes>
-
-        
-        
-
+      {/* child file from product  */}
+      <Outlet/>
         </>
     )
 }

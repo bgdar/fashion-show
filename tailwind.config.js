@@ -27,7 +27,7 @@ export default {
         success: "#85ae78",
         warning: "#b2af70",
         alert: "#bd956e",
-        danger: "#c37a7d",
+        danger: "#d09193",
 
         // Background variants
     },

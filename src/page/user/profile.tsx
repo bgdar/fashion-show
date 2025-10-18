@@ -23,6 +23,7 @@ import {
 } from 'recharts';
 
 import { Navbar } from '../../components/navbar';
+import Asisten from '../../components/asisten';
 
 const dummyDataactivityData = [
   { month: 'Jan', transaksi: 10 },
@@ -149,6 +150,7 @@ const Profile = (): React.JSX.Element => {
             </ul>
           </div>
         </div>
+        <Asisten/>
       </div>
     </div>
   );
