@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=python,flask,sqlite,mysql,typescript,react,reactrouter,linux,git,vim&perline=5" />
+    <img src="https://skillicons.dev/icons?i=python,flask,sqlite,mysql,typescript,react,&perline=3" />
   </a>
   <br />
   <!-- Tambahan ikon khusus (belum tersedia di skillicons.dev) -->
@@ -58,5 +58,6 @@ docker exec -i mysql_container \
 ```
 
 ### Ai
-
+> model yang akan di gunakna adalah  **`gemma2:2b`** ( multi language tapi saya khususkan ke bahasa indonesia dan ringan untuk umkm feshion)  
+    mungkin untuk teting aja dulu , nantik jika bahasa terlalu kaku maka saya ganti ke `Bahasa-4B-Chat` 
 - `tydb` : untuk training ai dan simpna data secara cloud

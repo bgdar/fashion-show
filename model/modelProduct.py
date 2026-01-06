@@ -4,7 +4,6 @@ from typing import List, Dict
 
 # staticmethod : Fungsi ini tidak tergantung pada object (instance). jadi biasa di panggil langsung
 
-
 class Product(db.Model):
     __tablename__ = "products"
 
@@ -27,6 +26,8 @@ class Product(db.Model):
     created_at: Mapped[str] = mapped_column(
         db.DateTime, server_default=db.func.now()
     )  # otomatis ke isi untuk waktu saat di create
+    update_at : Mapped[str] = mapped_column( 
+        db.DateTime  , server_default= db.func.now() )
 
     # Relasi ke tabel lain
     trends = db.relationship(
@@ -109,9 +110,14 @@ class ProductModel:
         return product
 
     @staticmethod
-    def get_all_products():
+    def get_all_products() -> List[Product]:
         """Ambil semua produk dengan relasinya."""
         return Product.query.all()
+
+    @staticmethod
+    def get_all_top_product():
+        """kembalikan total product model"""
+        return ProductTrend.query.all()
 
     @staticmethod
     def get_product_by_id(product_id):
@@ -129,7 +135,7 @@ class ProductModel:
         return True
 
     @staticmethod
-    def editt_product_by_name(name: str):
+    def edit_product_by_name(name: str):
         """edit product berdasarkan nama yang di dapat"""
         product = Product.query.filter_by(name=name).first()
         print("test edit product")

@@ -6,7 +6,7 @@ from config import Config, DB
 
 # page Api
 from controller.dashboardController import dashboard_bp
-from controller.productController import product_bp
+from controller.productController import produk_bp
 from controller.penjualanController import penjualan_bp
 
 from controller.userController import user_bp
@@ -27,7 +27,7 @@ def main() -> Flask:
     app.register_blueprint(blueprint=user_bp)
     app.register_blueprint(blueprint=asisten_bp)
 
-    app.register_blueprint(blueprint=product_bp)
+    app.register_blueprint(blueprint=produk_bp)
     app.register_blueprint(blueprint=penjualan_bp)
 
     with app.app_context():

@@ -3,6 +3,8 @@ from typing import Dict
 
 # seeder
 from seeders.productSeeders import CretateProductSeeder
+from model.modelProduct import ProductModel
+from model.modelPenjualan import PenjualanModel
 
 dashboard_bp: Flask = Blueprint("dashboard", __name__, url_prefix="/")
 
@@ -13,6 +15,9 @@ def dashboard():
     # seeder saat pertama load
     # CretateProductSeeder()
     if request.method == "GET":
+        product = ProductModel()
+        penujualan = PenjualanModel()
+
         data_activities = [
             {
                 "id": 1,
@@ -45,29 +50,13 @@ def dashboard():
                 "time": "5 jam yang lalu",
             },
         ]
-        data_top_product: list(dict[str]) = [
-            {"name": "Kaos polos oversized", "sales": 24},
-            {"name": "Kemeja flanel pria", "sales": 18},
-        ]
-        data_product = [
-            {
-                "name": "Brownies Cokelat",
-                "stock": 3,
-                "incoming": 5,
-                "status": "Warning",
-            },
-            {"name": "Telur", "stock": 0, "incoming": 12, "status": "Alert"},
-            {"name": "Tepung", "stock": 12, "incoming": 2, "status": "Warning"},
-        ]
-        data_seles = [
-            {"day": "Sen", "sales": 250000},
-            {"day": "Sel", "sales": 200000},
-            {"day": "Rab", "sales": 300000},
-            {"day": "Kam", "sales": 280000},
-            {"day": "Jum", "sales": 400000},
-            {"day": "Sab", "sales": 380000},
-            {"day": "Min", "sales": 320000},
-        ]
+        data_top_product = product.get_all_top_product()  # [
+        # {"name": "Kaos polos oversized", "": 24},
+        # {"name": "Kemeja flanel pria", "sales": 18},
+        # ]
+        data_product = product.get_all_products()
+
+        data_seles = PenjualanModel.get_all_data_seles()
 
         data = {
             "data_seles": data_seles,
