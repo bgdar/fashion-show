@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 
 import {
@@ -24,6 +24,7 @@ import {
 
 import { Navbar } from '../../components/navbar';
 import Asisten from '../../components/asisten';
+import { api } from '../../api/api';
 
 const dummyDataactivityData = [
   { month: 'Jan', transaksi: 10 },
@@ -39,6 +40,30 @@ const dummyDataactivityData = [
  * @returns element profile user
  */
 const Profile = (): React.JSX.Element => {
+
+
+  interface typeDataUser {
+    username : string,
+    email : string,
+  }
+
+  const [dataUser ,setDataUser] = useState<typeDataUser>();
+
+
+  useEffect(()=>{
+
+    api.get("/user") 
+    .then((res)=>{
+        const data = res.data;
+        console.info("user : ",data["data_user"])
+        setDataUser(data["data_user"])
+      })
+
+  },[])
+
+
+
+
   return (
     <div className="flex justify-center  h-full text-center w-full bg-white">
       <Navbar />
@@ -56,13 +81,11 @@ const Profile = (): React.JSX.Element => {
           </Link>
         </div>
 
-        {/* Info Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card Profil */}
           <div className="bg-white p-5 rounded-xl shadow-sm flex flex-col items-center text-center">
             <UserCircleIcon className="w-20 h-20 text-primary mb-3" />
             <h2 className="text-xl font-semibold text-gray-800">
-              Rizky Pratama
+              { dataUser?.username || "emty"}
             </h2>
             <p className="text-gray-500 text-sm mb-3">Administrator</p>
 
@@ -71,7 +94,7 @@ const Profile = (): React.JSX.Element => {
             <div className="space-y-2 text-sm text-gray-700 w-full">
               <p className="flex items-center gap-2 justify-center">
                 <EnvelopeIcon className="w-4 h-4 text-gray-500" />{' '}
-                rizky@bsi.ac.id
+                {dataUser?.email || "email emty"}
               </p>
               <p className="flex items-center gap-2 justify-center">
                 <PhoneIcon className="w-4 h-4 text-gray-500" /> +62 812 3456

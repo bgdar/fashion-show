@@ -64,7 +64,7 @@ const Laporan = () => {
     <div className=" flex space-y-6">
 
 <Navbar/>
-        <div className="h-full w-full overflow-y-auto ">
+        <div className="h-full w-full overflow-y-auto gap-2 mt-2 ">
      
         <Header judul="Laporan" />
 
